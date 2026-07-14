@@ -1,0 +1,19 @@
+{
+  "name": "micro-services-monorepo",
+  "version": "1.0.0",
+  "description": "Fullstack microservices architecture with Gateway, User, Captain, Ride, Maps, and Frontend.",
+  "scripts": {
+    "dev": "concurrently \"npm run start:gateway\" \"npm run start:user\" \"npm run start:captain\" \"npm run start:ride\" \"npm run start:maps\" \"npm run start:frontend\"",
+    "start:gateway": "cd gateway && node app.js",
+    "start:user": "cd user && node server.js",
+    "start:captain": "cd captain && node server.js",
+    "start:ride": "cd ride && node server.js",
+    "start:maps": "cd maps && node server.js",
+    "start:frontend": "cd frontend && npm run dev"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  },
+  "author": "",
+  "license": "ISC"
+}
