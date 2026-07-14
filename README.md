@@ -69,7 +69,19 @@ Ensure that your `.env` files are correctly set up in the root of the following 
 - `frontend/.env` *(Should contain `VITE_BASE_URL=http://localhost:3000`)*
 
 ### 2. Start the Infrastructure (Docker)
-Ensure Docker Desktop is open and running. If your RabbitMQ and MongoDB containers are not currently running, you can start them via your terminal or directly through the Docker Desktop UI.
+Ensure Docker Desktop is open and running. If you are running this project for the first time (or just reinstalled Docker), you need to spin up the RabbitMQ and MongoDB containers. 
+
+Run these two commands in your terminal:
+
+**Start RabbitMQ:**
+```bash
+docker run -d --name rabbitmq -p 5672:5672 -p 15672:15672 rabbitmq:3-management
+```
+
+**Start MongoDB:**
+```bash
+docker run -d --name mongodb -p 27017:27017 mongo
+```
 
 ### 3. Start the Application
 To make launching the application as easy as possible, the entire stack (all 5 microservices + the React frontend) is tied to a single command. 
